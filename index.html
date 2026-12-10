@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>FriendSpace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FriendSpace home">Friend<span>Space</span> ✦</a>
+      <span class="member-pill">Private · 7 members</span>
+    </header>
+
+    <main id="app" class="main-content">
+      <section id="welcome-screen" class="welcome-screen">
+        <div class="welcome-logo">Friend<span>Space</span> ✦</div>
+        <p>A little space for your seven.</p>
+        <button class="button primary" id="continue-button">Continue</button>
+        <small>Private friends-only space</small>
+      </section>
+
+      <section id="auth-screen" class="auth-screen hidden">
+        <div class="auth-tabs">
+          <button class="tab-button active" data-auth-mode="login">Log in</button>
+          <button class="tab-button" data-auth-mode="signup">Sign up</button>
+        </div>
+        <h1 id="auth-title">Welcome back</h1>
+        <p id="auth-description">Log in to your private FriendSpace.</p>
+        <form id="auth-form">
+          <div id="name-field" class="form-field hidden">
+            <label for="display-name">Your name</label>
+            <input id="display-name" name="displayName" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+          </div>
+          <div id="invite-field" class="form-field hidden">
+            <label for="invite-code">Private invite code</label>
+            <input id="invite-code" name="inviteCode" placeholder="Enter your invite code">
+          </div>
+          <button class="button primary full-width" id="auth-submit" type="submit">Log in</button>
+        </form>
+        <p class="terms">By continuing, you agree to our <a href="#" id="terms-link">Terms &amp; Conditions</a>.</p>
+        <p class="demo-note">Demo only: connect a secure authentication service before using real accounts.</p>
+      </section>
+
+      <section id="home-screen" class="home-screen hidden">
+        <div class="main-tabs" role="tablist" aria-label="Main navigation">
+          <button class="main-tab active" data-page="chat" role="tab" aria-selected="true">💬 Chat</button>
+          <button class="main-tab" data-page="profile" role="tab" aria-selected="false">👤 Profile</button>
+        </div>
+
+        <section id="chat-page" class="page">
+          <h1>Chats</h1>
+          <p class="page-intro">Your private circle. Choose a friend or open the group chat.</p>
+          <button class="chat-row group-row" id="group-chat-button">
+            <span class="avatar group-avatar">7</span>
+            <span class="chat-details"><strong>Group Chat</strong><small>All seven friends</small></span>
+            <span class="online-dot" aria-label="Available"></span>
+          </button>
+          <h2 class="section-heading">Private chats</h2>
+          <div id="friend-list" class="friend-list"></div>
+        </section>
+
+        <section id="conversation-page" class="conversation-page hidden">
+          <button class="button secondary back-button" id="back-to-chats">← Back to chats</button>
+          <div class="conversation-heading">
+            <h1 id="conversation-title">Chat</h1>
+            <span class="encryption-label">🔒 End-to-end encryption design preview</span>
+          </div>
+          <div id="message-list" class="message-list" aria-live="polite">
+            <div class="message-bubble">Hey! Welcome to FriendSpace 👋</div>
+            <div class="message-bubble mine">Thanks! Happy to be here.</div>
+          </div>
+          <form id="message-form" class="message-form">
+            <input id="message-input" autocomplete="off" placeholder="Write a message..." aria-label="Message">
+            <button class="button primary send-button" type="submit">Send</button>
+          </form>
+          <p class="demo-note">Messages stay in this browser preview only. They are not sent to other people or encrypted yet.</p>
+        </section>
+
+        <section id="profile-page" class="page hidden">
+          <h1>Your profile</h1>
+          <p class="page-intro">A simple profile for your private circle.</p>
+          <div class="profile-card">
+            <div id="profile-avatar" class="profile-avatar">Y</div>
+            <h2 id="profile-name">Your name</h2>
+            <span class="profile-caption">FriendSpace member</span>
+          </div>
+          <form id="profile-form" class="profile-form">
+            <label for="profile-name-input">Display name</label>
+            <input id="profile-name-input" placeholder="Your display name" required>
+            <button class="button primary full-width" type="submit">Save profile</button>
+          </form>
+          <button class="button secondary full-width logout-button" id="logout-button">Log out</button>
+        </section>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Main navigation">
+      <button class="bottom-nav-button active" data-page="chat">💬 <span>Chat</span></button>
+      <button class="bottom-nav-button" data-page="profile">👤 <span>Profile</span></button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
